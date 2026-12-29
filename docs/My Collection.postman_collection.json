@@ -1,0 +1,514 @@
+{
+  "info": {
+    "_postman_id": "1d5e85d7-ffb7-4bb8-81da-d144e9598aae",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61110789",
+    "_collection_link": "https://go.postman.co/collection/61110789-1d5e85d7-ffb7-4bb8-81da-d144e9598aae?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Retail Search API",
+      "item": [
+        {
+          "name": "login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('token', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"password\":\"demo123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/products?q=milk&limit=3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "milk"
+                },
+                {
+                  "key": "limit",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Search",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/products?q=milk&limit=3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "milk"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "3"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "326"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"146-cdqEd0qQLPy/MT45JlJPJagcY6Y\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 29 Dec 2026 14:50:42 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"1\",\n      \"name\": \"Milk 5 L\",\n      \"brand\": \"Mother Dairy\",\n      \"category\": \"dairy\",\n      \"price\": \"332.18\",\n      \"stock\": 134\n    },\n    {\n      \"id\": \"7\",\n      \"name\": \"Milk 5 L\",\n      \"brand\": \"Mother Dairy\",\n      \"category\": \"dairy\",\n      \"price\": \"290.51\",\n      \"stock\": 6\n    },\n    {\n      \"id\": \"13\",\n      \"name\": \"Milk 2 L\",\n      \"brand\": \"Mother Dairy\",\n      \"category\": \"dairy\",\n      \"price\": \"135.97\",\n      \"stock\": 95\n    }\n  ],\n  \"nextCursor\": \"13\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Next page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": [
+            {
+              "name": "Next page",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/products?q=milk&limit=3&cursor=13",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "milk"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "3"
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "13"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "312"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"138-y0z4DuGzxpzDdEXHO1vyF4/YDRU\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 29 Dec 2026 14:56:38 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"19\",\n      \"name\": \"Milk 5 L\",\n      \"brand\": \"Amul\",\n      \"category\": \"dairy\",\n      \"price\": \"275.06\",\n      \"stock\": 76\n    },\n    {\n      \"id\": \"25\",\n      \"name\": \"Milk 1 L\",\n      \"brand\": \"Mother Dairy\",\n      \"category\": \"dairy\",\n      \"price\": \"61.72\",\n      \"stock\": 170\n    },\n    {\n      \"id\": \"31\",\n      \"name\": \"Milk 5 L\",\n      \"brand\": \"Amul\",\n      \"category\": \"dairy\",\n      \"price\": \"313.81\",\n      \"stock\": 50\n    }\n  ],\n  \"nextCursor\": \"31\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/products?category=dairy&minPrice=50&maxPrice=200&limit=3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "dairy"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "50"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "200"
+                },
+                {
+                  "key": "limit",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Filters",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/products?category=dairy&minPrice=50&maxPrice=200&limit=3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "dairy"
+                    },
+                    {
+                      "key": "minPrice",
+                      "value": "50"
+                    },
+                    {
+                      "key": "maxPrice",
+                      "value": "200"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "3"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "320"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"140-YRDri3Rj88uOsw7InUoOqi6w29s\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 29 Dec 2026 14:57:41 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"13\",\n      \"name\": \"Milk 2 L\",\n      \"brand\": \"Mother Dairy\",\n      \"category\": \"dairy\",\n      \"price\": \"135.97\",\n      \"stock\": 95\n    },\n    {\n      \"id\": \"25\",\n      \"name\": \"Milk 1 L\",\n      \"brand\": \"Mother Dairy\",\n      \"category\": \"dairy\",\n      \"price\": \"61.72\",\n      \"stock\": 170\n    },\n    {\n      \"id\": \"37\",\n      \"name\": \"Milk 1 L\",\n      \"brand\": \"Amul\",\n      \"category\": \"dairy\",\n      \"price\": \"64.32\",\n      \"stock\": 132\n    }\n  ],\n  \"nextCursor\": \"37\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "One item",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/products/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "One item",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/products/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "products",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "108"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"6c-Yxp5CgcWW7WJn1I39IRtOj2M2As\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 29 Dec 2026 14:59:49 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"1\",\n    \"name\": \"Milk 5 L\",\n    \"brand\": \"Mother Dairy\",\n    \"category\": \"dairy\",\n    \"price\": \"332.18\",\n    \"stock\": 134\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Error",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/products?limit=500",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "500"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Error",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/products?limit=500",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "500"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "59"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3b-g7OqHuIeTItI9O9kcoMk/+waQaY\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 29 Dec 2026 15:00:22 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": {\n    \"code\": \"VALIDATION\",\n    \"message\": \"Invalid request\"\n  }\n}"
+            }
+          ]
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token}}",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
